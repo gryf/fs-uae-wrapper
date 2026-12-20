@@ -1,8 +1,7 @@
 import os
 from unittest import TestCase, mock
 
-from fs_uae_wrapper import message
-from fs_uae_wrapper import nogui_message
+from fs_uae_wrapper import message, nogui_message
 
 if os.environ.get('DISPLAY'):
     import tkinter as tk
@@ -70,7 +69,7 @@ if os.environ.get('DISPLAY'):
             label = next(iter(msg.frame.children.values()))
             self.assertEqual(label.cget('text'), 'display that')
 
-        @mock.patch('fs_uae_wrapper.message.tk.Tk.mainloop')
+        @mock.patch('fs_uae_wrapper.message.tkinter.Tk.mainloop')
         def test_call(self, tkmain):
             msg = message.MessageGui(msg='display that')
             msg()
