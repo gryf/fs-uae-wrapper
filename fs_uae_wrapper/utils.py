@@ -9,6 +9,7 @@ import shutil
 import subprocess
 
 from fs_uae_wrapper import file_archive
+
 try:
     from fs_uae_wrapper.message import Message
 except ModuleNotFoundError:
@@ -228,3 +229,21 @@ def get_config(conf_file):
 def get_arch_ext(archiver_name):
     """Return extension for the archiver"""
     return file_archive.Archivers.get_extension_by_name(archiver_name)
+
+
+def extract_vhd(fpath, outfile):
+    """extract VPC VHD file into raw to the current directory"""
+    cmd = ['qemu-img', 'convert', '-f', 'vpc', '-O', 'raw', fpath, outfile]
+    if subprocess.call(cmd) != 0:
+        logging.error('Command `%s` returned non 0 exit code.', cmd[0])
+        return False
+    return True
+
+
+def create_vhd(fpath, outfile):
+    """extract VPC VHD file into raw to the current directory"""
+    cmd = ['qemu-img', 'convert', '-f', 'raw', '-O', 'vpc', fpath, outfile]
+    if subprocess.call(cmd) != 0:
+        logging.error('Command `%s` returned non 0 exit code.', cmd[0])
+        return False
+    return True

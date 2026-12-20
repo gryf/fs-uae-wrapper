@@ -33,6 +33,7 @@ Fs-uae-wrapper supports several types of archives:
 - `7z`_
 - `lha`_
 - `lzx`_ - decompress only
+- `qemu-img` - for converting The A1200 disk images
 - `rar`_ - if only ``unrar`` is available, than only decompression is supported
 - `tar`_, also compressed with:
 
@@ -138,6 +139,7 @@ Currently, couple of wrapper modules are available:
 - archive
 - savestate
 - whdload
+- container
 
 plain
 -----
@@ -510,6 +512,23 @@ base image there, unpack WHDLoad game archive, search for slave file, and
 prepare ``s:whdload-startup``, and finally pass all the configuration to
 fs-uae.
 
+container
+---------
+
+Options used:
+
+* ``wrapper`` (required) with ``container`` as an value
+* ``wrapper_container_type`` (required) only possible value for now is ``vpc``.
+
+This module is for converting harddisk images from Microsoft VPC format to raw,
+which could be handled by FS-UAE. To make that, it will be needed to have
+``qemu-img`` tool installed. With this module enabled whatever is set to
+``hard_drive_X`` will be pointed out to the converted raw image, and the
+``hard_drive_X_controller`` will be set to ``ide0``. When emulation is quit,
+reverse process will be applied, to save the changes to the VPC container.
+
+Limitation for the IDE drives is there could be two harddisk configured on the
+system.
 
 Limitations
 ===========

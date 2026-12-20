@@ -184,6 +184,36 @@ class TestUtils(TestCase):
         self.assertFalse(utils.run_command('ls'))
         call.assert_called_once_with(['ls'])
 
+    def test_extract_vhd(self):
+        with mock.patch('subprocess.call') as call:
+            call.return_value = 0
+            self.assertTrue(utils.extract_vhd('image.vhd', 'image.raw'))
+            call.assert_called_once_with(['qemu-img', 'convert', '-f', 'vpc',
+                                          '-O', 'raw', 'image.vhd',
+                                          'image.raw'])
+
+            call.reset_mock()
+            call.return_value = 1
+            self.assertFalse(utils.extract_vhd('image.vhd', 'image.raw'))
+            call.assert_called_once_with(['qemu-img', 'convert', '-f', 'vpc',
+                                          '-O', 'raw', 'image.vhd',
+                                          'image.raw'])
+
+    def test_create_vhd(self):
+        with mock.patch('subprocess.call') as call:
+            call.return_value = 0
+            self.assertTrue(utils.create_vhd('image.raw', 'image.vhd'))
+            call.assert_called_once_with(['qemu-img', 'convert', '-f', 'raw',
+                                          '-O', 'vpc', 'image.raw',
+                                          'image.vhd'])
+
+            call.reset_mock()
+            call.return_value = 1
+            self.assertFalse(utils.create_vhd('image.raw', 'image.vhd'))
+            call.assert_called_once_with(['qemu-img', 'convert', '-f', 'raw',
+                                          '-O', 'vpc', 'image.raw',
+                                          'image.vhd'])
+
     @mock.patch('os.path.exists')
     def test_get_config(self, exists):
         exists.return_value = False
